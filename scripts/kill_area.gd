@@ -1,0 +1,16 @@
+extends Area2D
+
+@onready var timer: Timer = $Timer
+
+
+func _on_body_entered(body: Node2D) -> void:
+	print("You died")#Prints that you have died
+	Engine.time_scale = 0.3#It slows down the game engine so that everything looks slowed down
+	body.get_node("CollisionShape2D").queue_free()
+	timer.start()
+	
+
+func _on_timer_timeout() -> void:
+	Engine.time_scale = 1
+	get_tree().reload_current_scene()
+	

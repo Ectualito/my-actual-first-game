@@ -255,6 +255,7 @@ radius = 5.0
 height = 12.0
 
 [node name="Player" type="CharacterBody2D" unique_id=1693141891]
+collision_layer = 2
 script = ExtResource("1_g2els")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1416192628]
@@ -264,8 +265,6 @@ animation = &"roll"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=869911989]
+visibility_layer = 2
 position = Vector2(0, -6)
 shape = SubResource("CapsuleShape2D_2vlno")
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1820159558]
-zoom = Vector2(4, 4)

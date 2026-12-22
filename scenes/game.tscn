@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://d14dqjcw1v3kb" path="res://assets/sprites/world_tileset.png" id="2_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://byjrn4cybtst4" path="res://scenes/platform_b_big.tscn" id="3_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://byonbckst4brx" path="res://scenes/platform_y_big.tscn" id="4_iywne"]
+[ext_resource type="PackedScene" uid="uid://d3takyw7wodme" path="res://scenes/kill_area.tscn" id="5_iywne"]
+[ext_resource type="PackedScene" uid="uid://dax1yeu52iwqh" path="res://scenes/coin.tscn" id="6_p57ef"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lnu2h"]
 texture = ExtResource("2_lnu2h")
@@ -210,11 +212,19 @@ _data = {
 &"move_1": SubResource("Animation_u5sy4")
 }
 
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_5p8es"]
+distance = -4.0
+
 [node name="Game" type="Node2D" unique_id=1502331058]
 
 [node name="Player" parent="." unique_id=1693141891 instance=ExtResource("1_uwrxv")]
 z_index = 5
 position = Vector2(70, 547)
+
+[node name="Camera2D2" type="Camera2D" parent="Player" unique_id=505629722]
+position = Vector2(0, -6)
+zoom = Vector2(4, 4)
+position_smoothing_enabled = true
 
 [node name="Level" type="TileMapLayer" parent="." unique_id=441023814]
 position = Vector2(6, -9)
@@ -235,3 +245,36 @@ position = Vector2(536, 587)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="platform_y_big" unique_id=1963335304]
 libraries/ = SubResource("AnimationLibrary_gee14")
 autoplay = &"move_1"
+
+[node name="kill_area" parent="." unique_id=222763780 instance=ExtResource("5_iywne")]
+position = Vector2(255, 643)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="kill_area" unique_id=1737561597]
+position = Vector2(-6, 18)
+shape = SubResource("WorldBoundaryShape2D_5p8es")
+
+[node name="Coins" type="Node" parent="." unique_id=415597306]
+
+[node name="Coin" parent="Coins" unique_id=1287360535 instance=ExtResource("6_p57ef")]
+position = Vector2(536, 573)
+
+[node name="Coin2" parent="Coins" unique_id=943522057 instance=ExtResource("6_p57ef")]
+position = Vector2(598, 573)
+
+[node name="Coin3" parent="Coins" unique_id=338270523 instance=ExtResource("6_p57ef")]
+position = Vector2(653, 573)
+
+[node name="Coin4" parent="Coins" unique_id=1468428399 instance=ExtResource("6_p57ef")]
+position = Vector2(494, 521)
+
+[node name="Coin5" parent="Coins" unique_id=52830692 instance=ExtResource("6_p57ef")]
+position = Vector2(414, 506)
+
+[node name="Coin6" parent="Coins" unique_id=1732889683 instance=ExtResource("6_p57ef")]
+position = Vector2(350, 506)
+
+[node name="Coin7" parent="Coins" unique_id=810015120 instance=ExtResource("6_p57ef")]
+position = Vector2(382, 506)
+
+[node name="Coin8" parent="Coins" unique_id=938280150 instance=ExtResource("6_p57ef")]
+position = Vector2(382, 585)
