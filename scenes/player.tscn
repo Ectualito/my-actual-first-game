@@ -194,7 +194,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"roll",
-"speed": 10.0
+"speed": 15.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -254,6 +254,10 @@ animations = [{
 radius = 5.0
 height = 12.0
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dyxuw"]
+radius = 5.0
+height = 12.0
+
 [node name="Player" type="CharacterBody2D" unique_id=1693141891]
 collision_layer = 2
 script = ExtResource("1_g2els")
@@ -268,3 +272,14 @@ autoplay = "idle"
 visibility_layer = 2
 position = Vector2(0, -6)
 shape = SubResource("CapsuleShape2D_2vlno")
+
+[node name="Timer" type="Timer" parent="." unique_id=421271110]
+wait_time = 0.6
+
+[node name="Area2D" type="Area2D" parent="." unique_id=73935372]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=261836259]
+position = Vector2(0, -6)
+shape = SubResource("CapsuleShape2D_dyxuw")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
